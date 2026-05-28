@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Map of Paris Interactive</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <style>
+    body {
+      margin: 0;
+      background: #f8dce5;
+    }
+
+    #map {
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* Style général de la boîte popup */
+    .popup {
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .popup h3 {
+      margin: 5px 0 2px 0;
+    }
+
+    .popup p {
+      margin: 5px 0;
+    }
+
+    /* Le conteneur aligne les images sur une ligne */
+    .popup-gallery {
+      display: flex;
+      flex-direction: row; /* Côte à côte */
+      gap: 6px;            /* Petit espace entre les images */
+      justify-content: center; /* Centre les images dans la bulle */
+      margin-top: 8px;
+    }
+
+    /* On force les images de la galerie à être petites et bien rangées */
+    .popup-gallery img {
+      width: 100px !important;   /* Largeur idéale pour deux images côte à côte */
+      height: 80px !important;  /* Hauteur mini */
+      object-fit: cover;        /* Coupe proprement sans écraser */
+      border-radius: 4px;       /* Coins arrondis */
+    }
+  </style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+  // Taille de ton image de fond
+  const imageWidth = 1080;
+  const imageHeight = 1080;
+
+  // Création de la carte
+  const map = L.map('map', {
+    crs: L.CRS.Simple,
+    minZoom: -2,
+    maxZoom: 2
+  });
+
+  const bounds = [[0, 0], [imageHeight, imageWidth]];
+  L.imageOverlay('我在巴黎的一天.png', bounds).addTo(map);
+  map.fitBounds(bounds);
+
+  // DÉFINITION DE L'ICÔNE INVISIBLE
+  const invisibleIcon = L.divIcon({
+    className: 'invisible-marker',
+    iconSize: [50, 50], 
+    iconAnchor: [25, 25]
+  });
+
+  // =========================
+  // 8h-boulangerie
+  // =========================
+  const boulanPopup = `
+    <div class="popup">
+      <h3>面包店</h3>
+      <p>我上午八点吃了早饭</p>
+      <div class="popup-gallery">
+        <img src="https://i.pinimg.com/736x/fa/8f/d1/fa8fd1881b7b3663348c399df0a6c3a7.jpg">
+        <img src="https://i.pinimg.com/236x/20/82/63/208263dcdaa70dbe68b85d4fc002e61a.jpg">
+      </div>
+    </div>
+  `;
+
+  L.marker([390.4765116849089, 533.8031280884995], { icon: invisibleIcon })
+    .addTo(map)
+    .bindPopup(boulanPopup, { minWidth: 220 });
+
+  // =========================
+  // 9h
+  // =========================
+  const eiffelPopup = `
+    <div class="popup">
+      <h3>埃菲尔铁塔</h3>
+      <p>我在埃菲尔铁塔看书</p>
+      <div class="popup-gallery">
+        <img src="https://i.pinimg.com/736x/f1/8c/39/f18c39219ca813de81a8f616cdbf6496.jpg" alt="Le Louvre">
+        <img src="https://i.pinimg.com/1200x/21/f2/f9/21f2f9f789039368463d0c371234ba50.jpg" alt="Le Louvre">
+      </div>
+    </div>
+  `;
+
+  L.marker([516.4120905772925, 346.1678631429354], { icon: invisibleIcon })
+    .addTo(map)
+    .bindPopup(eiffelPopup, { minWidth: 220 });
+
+  // =========================
+  // 10h
+  // =========================
+  // CORRECTION : Renommé en orsayPopup pour correspondre au bindPopup en dessous
+  const orsayPopup = `
+    <div class="popup">
+      <h3>奥赛博物馆</h3>
+      <p>大约10点,我在奥赛博物馆散步</p>
+      <div class="popup-gallery">
+        <img src="https://i.pinimg.com/1200x/0e/e0/f6/0ee0f68abdc06ce71ae9121cd25dede5.jpg" alt="Musée d'Orsay">
+        <img src="https://i.pinimg.com/webp85/1200x/6e/53/00/6e53008413630ad28d693a4476342687.webp" alt="Musée d'Orsay">
+      </div>
+    </div>
+  `;
+
+  L.marker([554.2760904612134, 632.4844050696137], { icon: invisibleIcon })
+    .addTo(map)
+    .bindPopup(orsayPopup, { minWidth: 220 });
+
+  // =========================
+  // 11h
+  // =========================
+  // CORRECTION : Renommé en concordePopup pour correspondre au bindPopup en dessous
+  const concordePopup = `
+    <div class="popup">
+      <h3>协和广场</h3>
+      <p>在协和广场,我听流行音乐</p>
+      <div class="popup-gallery">
+        <img src="https://i.pinimg.com/736x/3c/30/02/3c3002ef6a51cc9ce5d4c592d02fb7ee.jpg" alt="Place de la Concorde">
+        <img src="https://i.pinimg.com/736x/a6/d1/26/a6d1260486e6fc21721016ed8f1eb4bc.jpg" alt="Place de la Concorde">
+      </div>
+    </div>
+  `;
+
+  L.marker([746.2944964919609, 552.4124637226414], { icon: invisibleIcon })
+    .addTo(map)
+    .bindPopup(concordePopup, { minWidth: 220 });
+
+  // =========================
+  // 12h
+  // =========================
+  // CORRECTION : Renommé en concordePopup pour correspondre au bindPopup en dessous
+  const elyséePopup = `
+    <div class="popup">
+      <h3>香榭丽舍大街</h3>
+      <p>我去香榭丽舍大街逛街</p>
+      <div class="popup-gallery">
+        <img src="https://i.pinimg.com/736x/47/8b/9c/478b9cdd649bbf485be9287db7440906.jpg" alt="Place de la Concorde">
+        <img src="https://i.pinimg.com/736x/22/32/f2/2232f2c0c0d67cc2291897ada283c0a6.jpg" alt="Place de la Concorde">
+      </div>
+    </div>
+  `;
+
+  L.marker([764.2852934765871, 316.13189246944927], { icon: invisibleIcon })
+    .addTo(map)
+    .bindPopup(elyséePopup, { minWidth: 220 });
+
+  // =========================
+  // 13h
+  // =========================
+  const coeurPopup = `
+    <div class="popup">
+      <h3>巴黎圣心大教堂</h3>
+      <p>大约下午1点,我在巴黎圣心大教堂吃了午饭</p>
+      <div class="popup-gallery">
+        <img src="https://i.pinimg.com/webp85/736x/cb/6c/c7/cb6cc7923ba8350dfe6db9ae89a4a653.webp" alt="Place de la Concorde">
+        <img src="https://i.pinimg.com/1200x/d6/a2/d5/d6a2d5756ac9bb7677c90dcbe84ed146.jpg" alt="Place de la Concorde">
+      </div>
+    </div>
+  `;
+
+  L.marker([902.145203131453, 651.1762563000822], { icon: invisibleIcon })
+    .addTo(map)
+    .bindPopup(coeurPopup, { minWidth: 220 });
+
+    // =========================
+  // 14h
+  // =========================
+  const louvrePopup = `
+    <div class="popup">
+      <h3>卢浮宫博物馆</h3>
+      <p>我去卢浮宫博物馆学习了两个小时的艺术</p>
+      <div class="popup-gallery">
+        <img src="https://i.pinimg.com/webp85/1200x/70/63/8c/70638c755de3fc8d1d697a2c2a4fe86b.webp" alt="Place de la Concorde">
+        <img src="https://i.pinimg.com/736x/b6/e5/8d/b6e58d17fd2d0a2c9635b4e553a31ab8.jpg" alt="Place de la Concorde">
+      </div>
+    </div>
+  `;
+
+  L.marker([750.2924513774334, 714.6091034043657], { icon: invisibleIcon })
+    .addTo(map)
+    .bindPopup(louvrePopup, { minWidth: 220 });
+
+  // =========================
+  // 16h
+  // =========================
+  const damePopup = `
+    <div class="popup">
+      <h3>巴黎圣母院</h3>
+      <p>我参观了巴黎圣母院</p>
+      <div class="popup-gallery">
+        <img src="https://i.pinimg.com/webp85/736x/18/d0/a4/18d0a494a7e00761fc38da763a300466.webp" alt="Place de la Concorde">
+        <img src="https://i.pinimg.com/736x/92/42/6b/92426b039eaaf318a9a599f25ebeb88c.jpg" alt="Place de la Concorde">
+      </div>
+    </div>
+  `;
+
+  L.marker([622.3578950423135, 814.7290056493196], { icon: invisibleIcon })
+    .addTo(map)
+    .bindPopup(damePopup, { minWidth: 220 });
+
+    // =========================
+  // 19h30
+  // =========================
+  const invalidePopup = `
+    <div class="popup">
+      <h3>荣军院</h3>
+      <p>晚上7点30分,我在荣军院附近的一家餐厅吃了晚饭</p>
+      <div class="popup-gallery">
+        <img src="https://i.pinimg.com/736x/21/e5/94/21e5942b184e9d73d149775d83edf5ce.jpg" alt="Place de la Concorde">
+        <img src="https://i.pinimg.com/1200x/ca/5b/d7/ca5bd78feda2977bcc2f2113801c3ddd.jpg" alt="Place de la Concorde">
+      </div>
+    </div>
+  `;
+
+  L.marker([374.48673725754645, 726.6282877635583], { icon: invisibleIcon })
+    .addTo(map)
+    .bindPopup(invalidePopup, { minWidth: 220 });
+ 
+    // Outil radar à coordonnées dans la console
+  map.on('click', function(e) {
+      console.log("Y = " + e.latlng.lat + " , X = " + e.latlng.lng);
+  });
+</script>
+
+</body>
+</html>
